@@ -1,6 +1,6 @@
 <?php
-require_once 'db.php';
-require_once 'user.php';
+require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/user.php';
 class Session {
     private $db;
     private $user;
@@ -10,7 +10,7 @@ class Session {
         $this->user = new User($db);
     }
 
-    public function startSession($userId , $token){
+    public function createSession($userId , $token){
         $sql = "INSERT INTO sessions (user_id, session_token, expires_at) VALUES (:user_id, :session_token, DATE_ADD(NOW(), INTERVAL 1 DAY))";
         $params = [
             ':user_id' => $userId,
@@ -27,13 +27,12 @@ class Session {
 
         $stmt = $this->db->query($sql, $param);
         $session = $stmt->fetch(PDO::FETCH_ASSOC);
-        if ($session) {
-            $userId = $session['user_id'];
-            $user = $this->user->getEmail($userId);
-            return $user;
-        } else {
-            return false;
-        }
+        if (!$session) {
+        return false;
+    }
+        $userId = $session['user_id'];
+        $user = $this->user->getById($userId);
+        return $user ?: false;
     }
 
     public function endSession($token){
