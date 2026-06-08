@@ -117,4 +117,23 @@ class TaskController
             $input['priority']
         );
     }
+
+    public function completeTask($input)
+    {
+        if (!isset($input['session_token'], $input['task_id'])) {
+            return false;
+        }
+
+        $user = $this->session->validateSession($input['session_token']);
+
+        if (!$user) {
+            return false;
+        }
+
+        return $this->task->updateStatus(
+            $input['task_id'],
+            $user['id'],
+            'completed'
+        );
+    }
 }

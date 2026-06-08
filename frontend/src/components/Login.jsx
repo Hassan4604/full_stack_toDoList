@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 const Login = () => {
     const [message, setMessage] = useState("");
@@ -64,34 +64,50 @@ const Login = () => {
     };
 
     return (
-        <div>
-            <h2>Login</h2>
+        <div className="auth-page">
+            <section className="auth-card">
+                <div className="auth-heading">
+                    <span>ToDoList</span>
+                    <h1>Sign in</h1>
+                    <p>Use your account to get back to your task list.</p>
+                </div>
 
-            {message && <p>{message}</p>}
+                {message && <p className="notice error">{message}</p>}
 
-            <form onSubmit={handleLogin}>
-                <input
-                    type="email"
-                    name="email"
-                    placeholder="Email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    required
-                />
+                <form className="form-stack" onSubmit={handleLogin}>
+                    <label>
+                        Email
+                        <input
+                            type="email"
+                            name="email"
+                            placeholder="you@example.com"
+                            value={formData.email}
+                            onChange={handleChange}
+                            required
+                        />
+                    </label>
 
-                <input
-                    type="password"
-                    name="password"
-                    placeholder="Password"
-                    value={formData.password}
-                    onChange={handleChange}
-                    required
-                />
+                    <label>
+                        Password
+                        <input
+                            type="password"
+                            name="password"
+                            placeholder="Your password"
+                            value={formData.password}
+                            onChange={handleChange}
+                            required
+                        />
+                    </label>
 
-                <button type="submit" disabled={loading}>
-                    {loading ? "Logging in..." : "Login"}
-                </button>
-            </form>
+                    <button className="button primary-button full-width" type="submit" disabled={loading}>
+                        {loading ? "Logging in..." : "Login"}
+                    </button>
+                </form>
+
+                <p className="auth-link">
+                    New here? <Link to="/register">Create an account</Link>
+                </p>
+            </section>
         </div>
     );
 };

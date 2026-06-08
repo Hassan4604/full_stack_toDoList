@@ -35,10 +35,7 @@ const Register = () => {
                 }),
             });
 
-            const text = await response.text();
-console.log("RAW RESPONSE:", text);
-
-            const data = JSON.parse(text);
+            const data = await response.json();
 
             if (!response.ok || !data.success) {
                 setMessage(data.error || "Registration failed");

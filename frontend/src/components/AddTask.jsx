@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import AppLayout from "./AppLayout";
 
 const AddTask = () => {
     const [loading, setLoading] = useState(false);
@@ -56,7 +57,7 @@ const AddTask = () => {
 
             try {
                 data = JSON.parse(text);
-            } catch (err) {
+            } catch {
                 console.error("Invalid JSON from backend:", text);
                 setMessage("Server error. Invalid response from backend.");
                 return;
@@ -88,59 +89,79 @@ const AddTask = () => {
     };
 
     return (
-        <div>
-            <h2>Add Task</h2>
+        <AppLayout eyebrow="Tasks" title="Add Task">
+            <section className="panel narrow-panel">
+                {message && <p className="notice">{message}</p>}
 
-            {message && <p>{message}</p>}
+                <form className="form-stack" onSubmit={handleSubmit}>
+                    <label>
+                        Title
+                        <input
+                            type="text"
+                            name="title"
+                            placeholder="Task title"
+                            value={formData.title}
+                            onChange={handleChange}
+                            required
+                        />
+                    </label>
 
-            <form onSubmit={handleSubmit}>
-                <input
-                    type="text"
-                    name="title"
-                    placeholder="Task Title"
-                    value={formData.title}
-                    onChange={handleChange}
-                    required
-                />
+                    <label>
+                        Description
+                        <textarea
+                            name="description"
+                            placeholder="Short note"
+                            value={formData.description}
+                            onChange={handleChange}
+                            rows="5"
+                        />
+                    </label>
 
-                <textarea
-                    name="description"
-                    placeholder="Description"
-                    value={formData.description}
-                    onChange={handleChange}
-                />
+                    <div className="form-grid">
+                        <label>
+                            Category
+                            <input
+                                type="text"
+                                name="category"
+                                placeholder="Work, study, personal"
+                                value={formData.category}
+                                onChange={handleChange}
+                            />
+                        </label>
 
-                <input
-                    type="text"
-                    name="category"
-                    placeholder="Category"
-                    value={formData.category}
-                    onChange={handleChange}
-                />
+                        <label>
+                            Priority
+                            <select
+                                name="priority"
+                                value={formData.priority}
+                                onChange={handleChange}
+                            >
+                                <option value="">Select priority</option>
+                                <option value="low">Low</option>
+                                <option value="medium">Medium</option>
+                                <option value="high">High</option>
+                            </select>
+                        </label>
+                    </div>
 
-                <select
-                    name="priority"
-                    value={formData.priority}
-                    onChange={handleChange}
-                >
-                    <option value="">Select Priority</option>
-                    <option value="low">Low</option>
-                    <option value="medium">Medium</option>
-                    <option value="high">High</option>
-                </select>
+                    <label>
+                        Due date
+                        <input
+                            type="date"
+                            name="due_date"
+                            value={formData.due_date}
+                            onChange={handleChange}
+                        />
+                    </label>
 
-                <input
-                    type="date"
-                    name="due_date"
-                    value={formData.due_date}
-                    onChange={handleChange}
-                />
-
-                <button type="submit" disabled={loading}>
-                    {loading ? "Creating..." : "Create Task"}
-                </button>
-            </form>
-        </div>
+                    <div className="form-actions">
+                        <button className="button primary-button" type="submit" disabled={loading}>
+                            {loading ? "Creating..." : "Create Task"}
+                        </button>
+                    </div>
+                </form>
+            </section>
+        </AppLayout>
     );
 };
 

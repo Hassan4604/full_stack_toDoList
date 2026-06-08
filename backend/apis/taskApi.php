@@ -141,6 +141,31 @@ try {
 
             break;
 
+        case 'complete':
+
+            $result = $taskController->completeTask($input);
+
+            if ($result) {
+
+                http_response_code(200);
+
+                echo json_encode([
+                    'success' => true,
+                    'message' => 'Task completed successfully'
+                ]);
+
+            } else {
+
+                http_response_code(400);
+
+                echo json_encode([
+                    'success' => false,
+                    'error' => 'Failed to complete task'
+                ]);
+            }
+
+            break;
+
         default:
 
             http_response_code(400);
